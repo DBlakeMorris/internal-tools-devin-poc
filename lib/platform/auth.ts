@@ -1,7 +1,7 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { getDb } from "./db";
-import { assertCan, type Permission } from "./rbac";
+import { can, type Permission } from "./rbac";
 import { SESSION_COOKIE, readSessionToken } from "./session";
 import { findUser, type User } from "./users";
 
@@ -19,8 +19,9 @@ export async function requireUser(): Promise<User> {
   return user;
 }
 
+/** Page-level gate: a role without the permission never reaches the route. */
 export async function requirePermission(permission: Permission): Promise<User> {
   const user = await requireUser();
-  assertCan(user.role, permission);
+  if (!can(user.role, permission)) redirect("/forbidden");
   return user;
 }

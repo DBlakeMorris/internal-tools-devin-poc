@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { requirePermission } from "@/lib/platform/auth";
+import { requireUser } from "@/lib/platform/auth";
 import { getDb } from "@/lib/platform/db";
 import { AuthorizationError } from "@/lib/platform/rbac";
 import { CaseStateError, confirmCase, recommendCase, type Decision } from "@/lib/kyc/cases";
@@ -29,12 +29,12 @@ async function run(caseId: number, mutate: () => void) {
 export async function recommend(formData: FormData) {
   const caseId = caseIdFrom(formData);
   const decision = formData.get("decision") as Decision;
-  const actor = await requirePermission("kyc.recommend");
+  const actor = await requireUser();
   await run(caseId, () => recommendCase(getDb(), actor, caseId, decision));
 }
 
 export async function confirm(formData: FormData) {
   const caseId = caseIdFrom(formData);
-  const actor = await requirePermission("kyc.confirm");
+  const actor = await requireUser();
   await run(caseId, () => confirmCase(getDb(), actor, caseId));
 }
