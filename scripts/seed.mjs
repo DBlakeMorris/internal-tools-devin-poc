@@ -1,6 +1,15 @@
 import Database from "better-sqlite3";
+import crypto from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+
+const envFile = path.join(process.cwd(), ".env.local");
+const envContents = fs.existsSync(envFile) ? fs.readFileSync(envFile, "utf8") : "";
+if (!/^SESSION_SECRET=/m.test(envContents)) {
+  const prefix = envContents === "" || envContents.endsWith("\n") ? "" : "\n";
+  fs.appendFileSync(envFile, `${prefix}SESSION_SECRET=${crypto.randomBytes(32).toString("hex")}\n`);
+  console.log(`Generated a random SESSION_SECRET in ${envFile}`);
+}
 
 const dbPath = process.env.DATABASE_PATH ?? path.join(process.cwd(), "data", "app.db");
 fs.mkdirSync(path.dirname(dbPath), { recursive: true });

@@ -3,6 +3,7 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 data/*.db
+.env*.local
 AGENTS.md
 CLAUDE.md
 .DS_Store

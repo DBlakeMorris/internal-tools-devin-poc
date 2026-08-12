@@ -51,10 +51,12 @@ Requires Node 22+ (see `.nvmrc`).
 
 ```bash
 npm install
-npm run seed   # rebuilds data/app.db from db/schema.sql with demo data
+npm run seed   # rebuilds data/app.db, and writes a random SESSION_SECRET to .env.local if absent
 npm run dev    # http://localhost:3000
 npm test       # authorization tests (vitest)
 ```
+
+`SESSION_SECRET` is required and has no default — the server refuses to start without it.
 
 ## Demo users
 
